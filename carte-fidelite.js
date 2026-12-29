@@ -86,7 +86,7 @@ function afficher(){
 
 function vueAccueil(){
   var insc = S.accueil==="inscription";
-  app.innerHTML = "<h1>Chez ma boule, de glace !</h1><p class=\"discret\" style=\"margin-top:-8px;margin-bottom:16px\">"+S.params.nb+" tickets = un avoir en marchandise de "+S.params.taux+" % de vos achats, utilisable en une seule fois.</p>" + (insc ?
+  app.innerHTML = "<h1>Chez ma boule, de glace !</h1><p class=\"discret\" style=\"margin-top:-8px;margin-bottom:16px\">"+S.params.nb+" tickets = un avoir en marchandise de "+S.params.taux+" % de vos achats, utilisable en une seule fois.</p>" + (insc ? "<div style=\"margin:0 0 16px\"><button type=\"button\" class=\"btn\" id=\"cm-acces\">Accès à ma carte</button></div>" : "") + (insc ?
     "<form class=\"bloc\" id=\"cm-f\" novalidate><h2>Créer ma carte</h2>"+
     "<div class=\"deux\"><div><label for=\"cm-prenom\">Prénom</label><input id=\"cm-prenom\" type=\"text\" autocomplete=\"given-name\"></div>"+
     "<div><label for=\"cm-nom\">Nom</label><input id=\"cm-nom\" type=\"text\" autocomplete=\"family-name\"></div></div>"+
@@ -104,6 +104,7 @@ function vueAccueil(){
     "<div class=\"rangee\"><button class=\"btn\" type=\"submit\" "+(S.occupe?"disabled":"")+">"+(S.occupe?"Recherche…":"Ouvrir ma carte")+"</button></div>"+
     "<p class=\"centre discret\">Pas encore de carte ? <button type=\"button\" class=\"lien\" id=\"cm-bascule\">Créer ma carte</button></p></form>");
 
+  var acces=document.getElementById("cm-acces"); if(acces) acces.onclick=function(){ S.accueil="connexion"; afficher(); window.scrollTo(0,0); };
   document.getElementById("cm-bascule").onclick=function(){ S.accueil = insc ? "connexion" : "inscription"; afficher(); };
   document.getElementById("cm-f").onsubmit=function(ev){
     ev.preventDefault();
@@ -138,7 +139,7 @@ function vueCarte(){
     "<p class=\"discret\">"+S.params.taux+" % de mes achats cumulés : "+euros(total)+"</p>"+
     "<div class=\"jauge\" style=\"grid-template-columns:repeat("+nb+",1fr)\" role=\"img\" aria-label=\""+n+" tickets sur "+nb+"\">"+crans+"</div>"+
     "<div class=\"bornes\"><span><strong>"+n+" ticket"+(n>1?"s":"")+"</strong> sur "+nb+"</span><span>"+(n<nb?"encore "+(nb-n)+" avant l'avoir":"")+"</span></div>"+
-    "<div class=\"rangee\"><button class=\"btn\" id=\"cm-aller-ticket\">Ajouter un ticket</button></div></section>";
+    "<div class=\"rangee\"><button class=\"btn\" id=\"cm-aller-ticket\">Ajouter un ticket depuis votre téléphone</button></div></section>";
   if(actifs.length){
     h += "<section class=\"bloc\"><h2>Mes avoirs</h2>"+actifs.map(function(a){
       return a.statut==="À valider"
@@ -154,7 +155,7 @@ function vueCarte(){
 
 function vueTicket(){
   var auj = new Date(); var iso = auj.getFullYear()+"-"+String(auj.getMonth()+1).padStart(2,"0")+"-"+String(auj.getDate()).padStart(2,"0");
-  return "<form class=\"bloc\" id=\"cm-ft\" novalidate><h2>Ajouter un ticket</h2>"+
+  return "<form class=\"bloc\" id=\"cm-ft\" novalidate><h2>Ajouter un ticket depuis votre téléphone</h2>"+
     "<p class=\"discret\">Recopiez le total et la date imprimés sur votre ticket de caisse. Un même ticket ne peut être enregistré qu'une fois.</p>"+
     "<div class=\"deux\"><div><label for=\"cm-montant\">Montant (€)</label><input id=\"cm-montant\" type=\"number\" inputmode=\"decimal\" step=\"0.01\" min=\"0\"></div>"+
     "<div><label for=\"cm-date\">Date</label><input id=\"cm-date\" type=\"date\" max=\""+iso+"\" value=\""+iso+"\"></div></div>"+
